@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Hallmark stamp: theme custom (night orchard) · genre playful · tokens below -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Harvest — a night-orchard arcade game</title>
+<link rel="icon" href="data:,">
+<style>
+/* Hallmark stamp: theme custom (night orchard) · genre playful · critique: HUD first, game first */
+:root {
+  --bg: #0b2e2b;
+  --surface: #0d2b24;
+  --surface-edge: #4d8a6a;
+  --text: #f6ead2;
+  --text-dim: #b8cdb4;
+  --accent: #ffc94d;
+  --ink: #0a1f1a;
+  --font-body: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
+}
+html, body { overflow-x: clip; margin: 0; padding: 0; background: var(--bg); }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+#game {
+  width: min(960px, 100%);
+  height: auto;
+  display: block;
+  border: 2px solid var(--surface-edge);
+  border-radius: 12px;
+  background: var(--surface);
+  touch-action: none;
+  cursor: crosshair;
+}
+#game:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#mute-note {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin: 0;
+}
+#mute-note button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--surface-edge);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+#mute-note button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  #game { cursor: default; }
+}
+</style>
+</head>
+<body>
+<canvas id="game" width="960" height="640" tabindex="0" aria-label="Starfall Harvest arcade game. Catch falling star-seeds in the basket, dodge embers."></canvas>
+<p id="mute-note"><button type="button" id="mute-btn" aria-label="Toggle sound">Sound on (M)</button> — move with mouse or arrow keys, dash with Space</p>
+<noscript><p>Starfall Harvest needs JavaScript to play.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+<script>
+document.getElementById('mute-btn').addEventListener('click', function () {
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyM' }));
+});
+</script>
+</body>
+</html>
